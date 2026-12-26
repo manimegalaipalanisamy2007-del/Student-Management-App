@@ -1,0 +1,55 @@
+document.addEventListener("DOMContentLoaded", function() {
+
+    let students = [];
+
+    const form = document.getElementById("studentForm");
+    const list = document.getElementById("studentList");
+    const search = document.getElementById("search");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let studentClass = document.getElementById("class").value.trim();
+
+        students.push({
+            name: name,
+            email: email,
+            studentClass: studentClass
+        });
+
+        showStudents(students);
+        form.reset();
+    });
+
+    function showStudents(data) {
+        list.innerHTML = "";
+
+        data.forEach(function(student) {
+
+            let card = document.createElement("div");
+            card.className = "student-card";
+
+            card.innerHTML = `
+                <h3>${student.name}</h3>
+                <p>Email: ${student.email}</p>
+                <p>Class: ${student.studentClass}</p>
+            `;
+
+            list.appendChild(card);
+        });
+    }
+
+    search.addEventListener("input", function() {
+
+        let value = search.value.toLowerCase();
+
+        let filtered = students.filter(function(student) {
+            return student.name.toLowerCase().includes(value);
+        });
+
+        showStudents(filtered);
+    });
+
+});

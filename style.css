@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #667eea, #764ba2);
+min-height: 100vh;
+padding: 20px;
+}
+
+.container {
+max-width: 600px;
+margin: 30px auto;
+background: white;
+padding: 30px;
+border-radius: 15px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+text-align: center;
+color: #5b4bc4;
+margin-bottom: 10px;
+}
+
+p {
+text-align: center;
+color: #666;
+margin-bottom: 25px;
+}
+
+h2 {
+color: #5b4bc4;
+margin-top: 25px;
+margin-bottom: 15px;
+}
+
+input {
+width: 100%;
+padding: 13px;
+margin-bottom: 15px;
+border: 1px solid #ccc;
+border-radius: 8px;
+font-size: 16px;
+}
+
+input:focus {
+outline: none;
+border-color: #667eea;
+}
+
+button {
+width: 100%;
+padding: 14px;
+background: #667eea;
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+cursor: pointer;
+}
+
+button:hover {
+background: #764ba2;
+}
+
+.student-card {
+background: #f3f4ff;
+padding: 15px;
+margin-top: 12px;
+border-radius: 8px;
+border-left: 5px solid #667eea;
+}
+
+.student-card h3 {
+color: #5b4bc4;
+margin-bottom: 8px;
+}
+
+.student-card p {
+text-align: left;
+margin-bottom: 5px;
+color: #444;
+}

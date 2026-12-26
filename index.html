@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+  <body>
+<div class="container">
+    <h1>Student Management App</h1>
+    <p>Manage Student Details</p>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Student Name" required>
+
+        <input type="email" id="email" placeholder="Student Email" required>
+
+        <input type="text" id="class" placeholder="Student Class" required>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Student List</h2>
+
+    <input type="text" id="search" placeholder="Search Student">
+
+    <div id="studentList"></div>
+</>
+
+<script>
+let students = [];
+
+const form = document.getElementById("studentForm");
+const list = document.getElementById("studentList");
+const search = document.getElementById("search");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let studentClass = document.getElementById("class").value;
+
+    students.push({
+        name: name,
+        email: email,
+        studentClass: studentClass
+    });
+
+    displayStudents(students);
+    form.reset();
+});
+
+function displayStudents(data) {
+    list.innerHTML = "";
+
+    data.forEach(function(student) {
+        let card = document.createElement("div");
+        card.className = "student-card";
+
+        card.innerHTML =
+            "<h3>" + student.name + "</h3>" +
+            "<p>Email: " + student.email + "</p>" +
+            "<p>Class: " + student.studentClass + "</p>";
+
+        list.appendChild(card);
+    });
+}
+
+search.addEventListener("input", function() {
+    let value = search.value.toLowerCase();
+
+    let result = students.filter(function(student) {
+        return student.name.toLowerCase().includes(value);
+    });
+
+    displayStudents(result);
+});
+  </script>
+  
+  </body>
+</html>
